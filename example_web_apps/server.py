@@ -6,7 +6,7 @@ from pathlib import Path
 # Add the top-level directory (api-cek-id-game) to the system path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 from example_web_apps.api.apiCheckIdGame import apiCheckIdGame
 
 app = Flask(__name__, template_folder='views', static_folder='views')
@@ -37,6 +37,11 @@ def docs_insomnia_json():
     response = jsonify(config)
     response.headers['Cache-Control'] = 'no-store'
     return response
+
+
+@app.route('/docs/<path:filename>', methods=['GET'])
+def docs_static_alias(filename):
+    return send_from_directory(DOCS_CONFIG_PATH.parent, filename)
 
 
 app.register_blueprint(apiCheckIdGame, url_prefix='/api')
